@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - tasklink-source.tar.gz
+      - tasklink-source.b64
   pull_request:
     branches: [main]
 

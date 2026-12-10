@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - tasklink-source.tar.gz
+      - tasklink-source.b64
 
 permissions:
   contents: write
@@ -19,10 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Extract React source files
+      - name: Decode and extract React source files
         run: |
-          tar -xzf tasklink-source.tar.gz -C .
-          rm tasklink-source.tar.gz
+          base64 --decode tasklink-source.b64 | tar -xz -C .
+          rm tasklink-source.b64
+      - name: Add Vite environment types
+        run: |
+          mkdir -p src
+          test -f src/vite-env.d.ts || printf '/// <reference types="vite/client" />\n' > src/vite-env.d.ts
       - name: Install dependencies
         run: npm install
       - name: Type-check

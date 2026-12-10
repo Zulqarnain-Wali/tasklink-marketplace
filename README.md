@@ -33,7 +33,7 @@ TaskLink is a React + TypeScript marketplace for discovering local services, pub
    npm install
    ```
 
-3. Copy `.env.example` to `.env.local`. The example is configured for the connected Supabase project; replace its values when using another project.
+3. Copy `.env.example` to `.env.local`.
 4. Start the development server:
 
    ```bash
@@ -52,7 +52,7 @@ This project is wired to an existing Supabase project with these public tables:
 - `services` (`provider_id`, `title`, `category`, `description`, `price`, `price_unit`, `city`, `is_active`)
 - `bookings` (`service_id`, `customer_id`, `provider_id`, `scheduled_for`, `duration_hours`, `notes`, `status`, `quoted_price`, `price_unit`)
 
-The app uses the current schema and foreign-key names. It does not apply migrations automatically or overwrite existing data. The current database's RLS policies enforce adult-confirmed provider and booking requirements and limit booking visibility to the participants. The current `age_confirmed` flag is a self-attestation, not independent age verification; before a public launch, use an appropriate age-assurance process rather than treating a checkbox as proof of age.
+The app uses the current schema and foreign-key names. It does not apply migrations automatically or overwrite existing data. Existing database RLS policies enforce adult-confirmed provider and booking requirements and limit booking visibility to participants. The current `age_confirmed` flag is a self-attestation, not independent age verification; before public launch, use an appropriate age-assurance process rather than treating a checkbox as proof of age.
 
 In Supabase Dashboard, add your local URL to **Authentication → URL Configuration → Redirect URLs**:
 
@@ -71,4 +71,4 @@ npm run typecheck
 npm run build
 ```
 
-GitHub Actions runs the typecheck and production build after the source is restored. `.env.local`, `node_modules`, and build output are ignored by Git. Keep credentials local and never commit secrets.
+GitHub Actions runs type-check and production build on source commits. `.env.local`, `node_modules`, and build output are ignored by Git. Keep credentials local and never commit secrets.
