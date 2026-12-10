@@ -1,1 +1,1 @@
-Trigger source restore after pinning compatible Motion dependencies.
+Retry source restore with published matching Motion package versions.
