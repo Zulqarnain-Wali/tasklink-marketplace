@@ -19,5 +19,11 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Report dependency audit findings
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e "const r=require('./npm-audit.json'); for (const [name,v] of Object.entries(r.vulnerabilities || {})) console.log(JSON.stringify({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x => typeof x === 'string' ? x : {name:x.name,title:x.title,url:x.url,range:x.range})}))"
+          npm audit --omit=dev --json > npm-audit-runtime.json || true
+          node -e "const r=require('./npm-audit-runtime.json'); for (const [name,v] of Object.entries(r.vulnerabilities || {})) console.log(JSON.stringify({runtime:true,name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x => typeof x === 'string' ? x : {name:x.name,title:x.title,url:x.url,range:x.range})}))"
       - run: npm run typecheck
       - run: npm run build
