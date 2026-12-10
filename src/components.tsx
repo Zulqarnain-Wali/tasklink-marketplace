@@ -66,12 +66,14 @@ export function AuthModal({ open, onClose, initialMode, onModeChange }: AuthModa
           password,
           options: {
             data: { full_name: name.trim() },
-            emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
+            emailRedirectTo:
+              import.meta.env.VITE_APP_URL ||
+              new URL(import.meta.env.BASE_URL, window.location.origin).toString(),
           },
         })
         if (signUpError) throw signUpError
         if (!data.session) {
-          setMessage('Your account is created. Check your email to confirm it, then come back and sign in.')
+          setMessage('Your account is created. Open the confirmation email and click Confirm email address. The link will bring you back to TaskLink automatically.')
         } else {
           setMessage('Account created. You are now signed in.')
           onClose()
