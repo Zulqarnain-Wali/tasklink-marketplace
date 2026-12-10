@@ -1,0 +1,42 @@
+name: Restore TaskLink source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - tasklink-source.tar.gz
+
+permissions:
+  contents: write
+
+jobs:
+  restore-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract React source files
+        run: |
+          tar -xzf tasklink-source.tar.gz -C .
+          rm tasklink-source.tar.gz
+      - name: Install dependencies
+        run: npm install
+      - name: Type-check
+        run: npm run typecheck
+      - name: Build production bundle
+        run: npm run build
+      - name: Commit restored source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git commit -m "Add TaskLink React marketplace source"
+          git push origin HEAD:main

@@ -31,6 +31,7 @@ export type Service = {
   city: string
   is_active: boolean
   created_at?: string
+  // Optional preview artwork; the connected database uses category artwork.
   image_url?: string | null
   provider?: Pick<Profile, 'full_name' | 'avatar_url'> | null
 }

@@ -1,6 +1,8 @@
 # TaskLink — local services marketplace
 
-A React + TypeScript marketplace for discovering local services, publishing service listings, and requesting appointments for a date and task.
+TaskLink is a React + TypeScript marketplace for discovering local services, publishing service listings, and requesting appointments for a chosen date and task.
+
+**Repository:** https://github.com/Zulqarnain-Wali/tasklink-marketplace
 
 ## Stack
 
@@ -23,20 +25,16 @@ A React + TypeScript marketplace for discovering local services, publishing serv
 ## Run locally
 
 1. Install Node.js 20.19+ or 22.12+.
-2. Install dependencies:
+2. Clone this repository and install dependencies:
 
    ```bash
+   git clone https://github.com/Zulqarnain-Wali/tasklink-marketplace.git
+   cd tasklink-marketplace
    npm install
    ```
 
-3. Copy `.env.example` to `.env.local` and set your Supabase project URL and **publishable** key:
-
-   ```env
-   VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-   VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
-   ```
-
-4. Start Vite:
+3. Copy `.env.example` to `.env.local`. The example is configured for the connected Supabase project; replace its values when using another project.
+4. Start the development server:
 
    ```bash
    npm run dev
@@ -48,7 +46,7 @@ If Supabase values are absent, the site opens in preview mode using sample listi
 
 ## Supabase connection
 
-This project is wired to an existing Supabase project that already has these public tables:
+This project is wired to an existing Supabase project with these public tables:
 
 - `profiles` (`id`, `full_name`, `avatar_url`, `city`, `age_confirmed`)
 - `services` (`provider_id`, `title`, `category`, `description`, `price`, `price_unit`, `city`, `is_active`)
@@ -64,7 +62,7 @@ http://localhost:5173/**
 
 Add the deployed site URL there too when you deploy. Email confirmation settings are controlled in **Authentication → Providers → Email**.
 
-The browser receives only the Supabase **publishable** key. Never place a Supabase secret/service-role key or an OpenAI API key in a `VITE_` variable or frontend source.
+The browser receives only the Supabase **publishable** key. Never place a Supabase secret/service-role key or an OpenAI API key in a `VITE_` variable or frontend source. OpenAI integration is not required for the marketplace's core features.
 
 ## Checks
 
@@ -73,4 +71,4 @@ npm run typecheck
 npm run build
 ```
 
-GitHub Actions runs the typecheck and production build on pushes and pull requests to `main`. The `.env.local` file is ignored by Git. Keep credentials local and never commit them.
+GitHub Actions runs the typecheck and production build after the source is restored. `.env.local`, `node_modules`, and build output are ignored by Git. Keep credentials local and never commit secrets.
