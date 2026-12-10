@@ -66,7 +66,7 @@ export function AuthModal({ open, onClose, initialMode, onModeChange }: AuthModa
           password,
           options: {
             data: { full_name: name.trim() },
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
           },
         })
         if (signUpError) throw signUpError

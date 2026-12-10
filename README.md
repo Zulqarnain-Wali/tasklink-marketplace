@@ -44,6 +44,23 @@ TaskLink is a React + TypeScript marketplace for discovering local services, pub
 
 If Supabase values are absent, the site opens in preview mode using sample listings. Sample listings are intentionally not bookable.
 
+## Deploy on GitHub Pages
+
+The repository includes an Actions workflow that builds the Vite app for the repository subpath and deploys the generated `dist` folder automatically on pushes to `main`.
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Push to `main`, or run **Deploy TaskLink to GitHub Pages** manually from the Actions tab.
+4. The site URL is [https://zulqarnain-wali.github.io/tasklink-marketplace/](https://zulqarnain-wali.github.io/tasklink-marketplace/).
+
+The deployment build loads the public Supabase URL and publishable key from `.env.example`. Add this exact redirect URL in **Supabase Dashboard → Authentication → URL Configuration → Redirect URLs**:
+
+```text
+https://zulqarnain-wali.github.io/tasklink-marketplace/
+```
+
+The Vite base path and email-confirmation redirect both include `/tasklink-marketplace/`, which is required for this repository's GitHub Pages project site.
+
 ## Supabase connection
 
 This project is wired to an existing Supabase project with these public tables:
