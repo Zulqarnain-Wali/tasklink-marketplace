@@ -4,11 +4,16 @@ on:
   push:
     branches: [main]
     paths-ignore:
+      - package-lock.json
+    paths-ignore:
       - tasklink-source.tar.gz
       - tasklink-source.b64
       - tasklink-source.parts/**
   pull_request:
     branches: [main]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -27,3 +32,15 @@ jobs:
           node -e "const r=require('./npm-audit-runtime.json'); for (const [name,v] of Object.entries(r.vulnerabilities || {})) console.log(JSON.stringify({runtime:true,name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x => typeof x === 'string' ? x : {name:x.name,title:x.title,url:x.url,range:x.range})}))"
       - run: npm run typecheck
       - run: npm run build
+      - name: Commit updated dependency lockfile
+        if: github.event_name == 'push'
+        run: |
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "Dependency lockfile is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync dependency lockfile"
+          git push origin HEAD:main
