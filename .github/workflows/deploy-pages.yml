@@ -32,8 +32,10 @@ jobs:
 
       # Supabase publishable project settings are public browser configuration.
       # Never put a Supabase secret/service-role key or an OpenAI secret key here.
-      - name: Configure public Supabase client
-        run: cp .env.example .env.github-pages
+      - name: Configure public Supabase client and production redirect URL
+        run: |
+          cp .env.example .env.github-pages
+          echo "VITE_APP_URL=https://zulqarnain-wali.github.io/tasklink-marketplace/" >> .env.github-pages
 
       - name: Check TypeScript
         run: npm run typecheck
