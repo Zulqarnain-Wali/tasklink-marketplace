@@ -53,13 +53,20 @@ The repository includes an Actions workflow that builds the Vite app for the rep
 3. Push to `main`, or run **Deploy TaskLink to GitHub Pages** manually from the Actions tab.
 4. The site URL is [https://zulqarnain-wali.github.io/tasklink-marketplace/](https://zulqarnain-wali.github.io/tasklink-marketplace/).
 
-The deployment build loads the public Supabase URL and publishable key from `.env.example`. Add this exact redirect URL in **Supabase Dashboard → Authentication → URL Configuration → Redirect URLs**:
+The deployment build loads the public Supabase URL and publishable key from `.env.example` and sets `VITE_APP_URL` to the production website address. Email confirmation links are sent back to this hosted address, not to a visitor's computer.
 
-```text
-https://zulqarnain-wali.github.io/tasklink-marketplace/
+In **Supabase Dashboard → Authentication → URL Configuration**, configure both values:
+
+- **Site URL:** `https://zulqarnain-wali.github.io/tasklink-marketplace/`
+- **Redirect URLs:** add `https://zulqarnain-wali.github.io/tasklink-marketplace/` (or `https://zulqarnain-wali.github.io/tasklink-marketplace/**`)
+
+In **Authentication → Email Templates → Confirm signup**, the confirmation button must use Supabase's confirmation URL:
+
+```html
+<a href="{{ .ConfirmationURL }}">Confirm email address</a>
 ```
 
-The Vite base path and email-confirmation redirect both include `/tasklink-marketplace/`, which is required for this repository's GitHub Pages project site.
+Do not hard-code `localhost:3000` or use `{{ .SiteURL }}` as a manually constructed confirmation destination. `{{ .ConfirmationURL }}` carries the secure verification link and the production redirect requested by the app.
 
 ## Supabase connection
 
@@ -71,13 +78,7 @@ This project is wired to an existing Supabase project with these public tables:
 
 The app uses the current schema and foreign-key names. It does not apply migrations automatically or overwrite existing data. Existing database RLS policies enforce adult-confirmed provider and booking requirements and limit booking visibility to participants. The current `age_confirmed` flag is a self-attestation, not independent age verification; before public launch, use an appropriate age-assurance process rather than treating a checkbox as proof of age.
 
-In Supabase Dashboard, add your local URL to **Authentication → URL Configuration → Redirect URLs**:
-
-```text
-http://localhost:5173/**
-```
-
-Add the deployed site URL there too when you deploy. Email confirmation settings are controlled in **Authentication → Providers → Email**.
+For local development only, you may additionally allow `http://localhost:5173/**` in **Authentication → URL Configuration → Redirect URLs**. This local URL is optional and is not used by the deployed website. Keep the production **Site URL** set to the GitHub Pages address above. Email confirmation itself is controlled in **Authentication → Providers → Email**.
 
 The browser receives only the Supabase **publishable** key. Never place a Supabase secret/service-role key or an OpenAI API key in a `VITE_` variable or frontend source. OpenAI integration is not required for the marketplace's core features.
 
