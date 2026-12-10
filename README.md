@@ -71,4 +71,4 @@ npm run typecheck
 npm run build
 ```
 
-GitHub Actions runs type-check and production build on source commits. `.env.local`, `node_modules`, and build output are ignored by Git. Keep credentials local and never commit secrets.
+GitHub Actions runs type-check and production build on source commits. The source restore workflow has successfully completed both checks for the committed React app. `.env.local`, `node_modules`, and build output are ignored by Git. Keep credentials local and never commit secrets.
